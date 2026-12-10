@@ -1,6 +1,6 @@
 # 学术论文工作台
 
-将五项学术技能安装到 Codex 或 Google Antigravity。首版提供按需并行的匿名审稿、Word 原生公式按号局部替换，以及保留原表数据的三线表格式化。
+将六项学术技能安装到 Codex 或 Google Antigravity。工作台提供匿名审稿、Word 原生公式替换、三线表，以及工程类论文的投稿排版和科研插图检查。
 
 | 技能 | 功能 |
 |---|---|
@@ -9,6 +9,7 @@
 | academic-writing-standards | SCI/IMRaD 写作、学术表达、作者回复 |
 | academic-citation-management | 引文与参考文献、元数据和格式 |
 | academic-literature-search | 文献发现、筛选与来源评价 |
+| academic-manuscript-layout | 单栏审稿与双栏出版预览、连续行号、框图、曲线图、多子图与图源交付 |
 
 ## 本地安装
 
@@ -22,6 +23,8 @@
     codex plugin add academic-manuscript-workbench@academic-workbench-local
     codex plugin list
 
+已安装旧版时，更新本地目录后再次运行 `codex plugin add`，并在新对话中确认发现新增技能。
+
 也可重启桌面端后，在插件目录的「学术论文工作台（本地）」来源安装，然后在新对话使用。根 plugin.json 是可移植清单，.codex-plugin/plugin.json 提供兼容。
 
 ### Antigravity
@@ -32,6 +35,8 @@
     agy plugin install .
     agy plugin list
 
+已安装旧版时，用新版目录重新运行 `agy plugin install`。
+
 Antigravity 使用 .antigravity-plugin/plugin.json，校验器会报告根 plugin.json 被专用清单覆盖。也可将完整插件目录放在目标项目的 .agents/plugins/ 下，仅供该项目使用。参见 [Google 本地插件文档](https://antigravity.google/docs/plugins/)。
 
 ## 用法
@@ -39,8 +44,15 @@ Antigravity 使用 .antigravity-plugin/plugin.json，校验器会报告根 plugi
 - 「对附件做匿名同行评审。按需独立检查方法、引文、图表和数字，输出编辑部保密意见及作者意见。」
 - 「把 Word 稿式（3）的分母改为 2m₀，保留式号和交叉引用，另存修订稿。」
 - 「将表 1 按两行表头改为三线表，保留表题、列宽与数据。」
+- 「用 academic-manuscript-layout 检查单栏审稿稿和跨双栏 2 × 2 组图，给出插入宽度、小字号和行号的核对结果。」
 
 快审可用单代理。完整稿有独立审查方向时，Codex 调用当前客户端可用的原生子代理，Antigravity 可用包内的只读角色。主代理复核证据并合成审稿建议。匿名审稿只读原稿。授权后的文档编辑另存 DOCX。
+
+版式技能把目标期刊的要求、审稿稿版心及出版图源尺寸分别处理。示例：
+
+    python skills/academic-manuscript-layout/scripts/layout_calculator.py columns --page 210 --left 15 --right 15 --gap 5
+    python skills/academic-manuscript-layout/scripts/layout_calculator.py grid --width 180 --height 130 --gap-x 6 --gap-y 6
+    python skills/academic-manuscript-layout/scripts/layout_calculator.py artwork --source-width 190 --placed-width 160 --font 9 --dpi 500
 
 ### Word 本地命令
 
@@ -58,6 +70,6 @@ Antigravity 使用 .antigravity-plugin/plugin.json，校验器会报告根 plugi
 
 ## 验证与来源
 
-运行 python -m unittest discover -s tests -v。另见[合成稿匿名评审试跑](tests/validation/anonymous-review.md)和[平台与文档验收](tests/validation/compatibility.md)。
+运行 python -m unittest discover -s tests -v。另见[合成稿匿名评审试跑](tests/validation/anonymous-review.md)、[平台与文档验收](tests/validation/compatibility.md)和[版式案例验收](tests/validation/manuscript-layout.md)。
 
 中文 SCI/IMRaD 框架保存在 ARS 原有相对路径。ARS 使用用户安装的 0.1.8 基线，匿名评审入口由此插件扩展。ARS 归 [Cheng-I Wu 与项目贡献者](https://github.com/Imbad0202/academic-research-skills) 所有。许可证和依赖来源见 [NOTICE](NOTICE.md)。

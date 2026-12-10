@@ -1,5 +1,5 @@
 # 来源与授权
 
-- 插件从用户的五个已安装技能打包，保留其资源和中文写作框架。新增流程和工具位于相应技能目录。
+- 插件从用户的五个已安装技能打包，保留其资源和中文写作框架。第六项技能将用户提供的「双栏排版规范」对话整理为可复用流程及参数，相关官方参考链接保存在技能内。
 - ARS 适配基线为 0.1.8。其上游快照与提交见 [manifest.json](skills/academic-research-suite/manifest.json)。原 [ARS 通知](skills/academic-research-suite/ars/NOTICE.md)、[ARS 上游许可](skills/academic-research-suite/ars/LICENSE.academic-research-skills)及[随附许可](skills/academic-research-suite/ars/LICENSE)继续适用。上游代码及材料保留各自的授权，其中包括 CC BY-NC 4.0。
 - 合成审稿与 Word 样稿置于 tests/fixtures。真实投稿件、真实审稿意见和外部账号凭据不属于本插件。
