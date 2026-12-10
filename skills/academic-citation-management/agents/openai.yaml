@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Citation Management"
+  short_description: "Format and verify academic citations"
+  default_prompt: "Use academic citation management to prepare references, in-text citations, and bibliographies."

@@ -1,0 +1,12 @@
+{
+  "name": "academic-workbench-local",
+  "interface": {"displayName": "学术论文工作台（本地）"},
+  "plugins": [
+    {
+      "name": "academic-manuscript-workbench",
+      "source": {"source": "local", "path": "./"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

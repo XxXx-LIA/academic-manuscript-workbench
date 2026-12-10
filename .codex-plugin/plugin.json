@@ -1,0 +1,12 @@
+{
+  "name": "academic-manuscript-workbench",
+  "version": "0.1.0",
+  "description": "中文论文写作、证据核查、匿名审稿和 Word 交付。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "学术论文工作台",
+    "shortDescription": "匿名审稿、Word 原生公式与三线表",
+    "category": "Productivity",
+    "developerName": "XxXx-LIA"
+  }
+}

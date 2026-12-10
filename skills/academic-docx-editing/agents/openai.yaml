@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic DOCX Editing"
+  short_description: "Edit academic manuscripts in DOCX"
+  default_prompt: "Use academic DOCX editing to revise manuscripts, comments, tracked changes, formatting, and final document QA."

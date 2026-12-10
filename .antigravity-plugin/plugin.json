@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "academic-manuscript-workbench",
+  "displayName": "学术论文工作台",
+  "version": "0.1.0",
+  "description": "匿名同行评审、文献核验、中文论文写作、Word 原生公式和三线表。",
+  "author": "XxXx-LIA",
+  "suggestedPrompts": [
+    "对附件做匿名同行评审，按需并行检查方法、引文和图表。",
+    "只替换 Word 稿中的式（3），核对交叉引用并保存副本。",
+    "把表 1 改为三线表，保留数据、表题和编号。"
+  ]
+}

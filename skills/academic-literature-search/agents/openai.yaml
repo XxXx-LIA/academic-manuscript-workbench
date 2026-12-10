@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Literature Search"
+  short_description: "Find and evaluate scholarly literature"
+  default_prompt: "Use academic literature search to find, screen, and summarize relevant scholarly sources."

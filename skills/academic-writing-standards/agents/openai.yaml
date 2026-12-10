@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Writing Standards"
+  short_description: "Academic writing norms and manuscript polishing"
+  default_prompt: "Use academic writing standards to improve clarity, structure, tone, and compliance with scholarly conventions."

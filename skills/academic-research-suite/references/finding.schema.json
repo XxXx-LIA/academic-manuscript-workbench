@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workbench referee finding, v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot",
+    "lens",
+    "locator",
+    "evidence",
+    "finding",
+    "severity",
+    "verification",
+    "revision"
+  ],
+  "properties": {
+    "snapshot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lens": {
+      "enum": [
+        "methodology",
+        "citations",
+        "figures",
+        "editorial"
+      ]
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "finding": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ]
+    },
+    "verification": {
+      "enum": [
+        "confirmed-in-manuscript",
+        "confirmed-in-primary-source",
+        "metadata-only",
+        "unverified"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
