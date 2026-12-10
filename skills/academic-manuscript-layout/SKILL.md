@@ -1,6 +1,6 @@
 ---
 name: academic-manuscript-layout
-description: Plan or audit journal manuscript column layout, margins, line numbering, and final-size research artwork. Use for 双栏排版, 单栏审稿稿, 连续行号, 跨栏图片, 工程类论文框图, or multi-panel figure delivery.
+description: Plan or audit journal manuscript columns, continuous line numbering, and final-size research artwork. Use for 双栏排版, 单栏审稿稿, WPS 双栏行号裁切, 跨栏图片, 工程类论文框图, or multi-panel figure delivery.
 ---
 
 # 论文版式与科研插图
@@ -10,5 +10,7 @@ description: Plan or audit journal manuscript column layout, margins, line numbe
 3. 规划初投稿、审稿行号或双栏预览时，读[手稿版式与行号](references/manuscript-and-line-numbers.md)。规划框图、曲线图、组合图或图源文件时，读[科研插图与组图](references/research-artwork.md)。
 4. 有尺寸、像素或缩放计算时，可运行 [layout_calculator.py](scripts/layout_calculator.py)，或按参考文件公式计算。按缩放后的尺寸检查最小字号、关键线宽和图例辨识度。
 5. 审查现稿时，分别写出定位、所见、依据和建议。成品要在实际交稿尺寸下查看页面或 PDF，核对跨栏图、公式、行号和题注。若交稿系统会生成审稿 PDF，使用该版本的页码和行号写回复信。
+
+如果 WPS 导出的 PDF 裁掉了右栏行号的首位，先查[双栏行号裁切排查](references/wps-line-number-clipping.md)。可打开其中的 DOCX 样稿和验收 PDF 作对照。
 
 按任务范围与本插件的学术写作、DOCX 编辑技能配合。一般语言润色、引文核验、公式内容替换和三线表边框已有相应技能。仅给出排版建议时无需改稿。

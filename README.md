@@ -13,7 +13,7 @@
 
 ## 本地安装
 
-先用有权访问此私有仓库的 Git 账号克隆，或使用完整本地目录。两个平台共用技能文件。若本机还装有同名独立技能，可在对话中明确选择插件来源的技能。
+克隆此公开仓库，或从 [GitHub Releases](https://github.com/XxXx-LIA/academic-manuscript-workbench/releases) 下载并解压插件 ZIP。两个平台共用技能文件。若本机还装有同名独立技能，可在对话中明确选择插件来源的技能。
 
 ### Codex
 
@@ -53,6 +53,8 @@ Antigravity 使用 .antigravity-plugin/plugin.json，校验器会报告根 plugi
     python skills/academic-manuscript-layout/scripts/layout_calculator.py columns --page 210 --left 15 --right 15 --gap 5
     python skills/academic-manuscript-layout/scripts/layout_calculator.py grid --width 180 --height 130 --gap-x 6 --gap-y 6
     python skills/academic-manuscript-layout/scripts/layout_calculator.py artwork --source-width 190 --placed-width 160 --font 9 --dpi 500
+
+WPS 导出的右栏行号被裁切时，可参考[实测排查与修复步骤](skills/academic-manuscript-layout/references/wps-line-number-clipping.md)，并打开[已验证的 DOCX](skills/academic-manuscript-layout/assets/wps-double-column-proof.docx)与[两页导出 PDF](skills/academic-manuscript-layout/assets/wps-double-column-proof.pdf)对照。
 
 ### Word 本地命令
 

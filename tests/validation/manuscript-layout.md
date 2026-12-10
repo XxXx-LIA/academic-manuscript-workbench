@@ -16,3 +16,9 @@
 | 核对定位 | 用最终提交版 PDF 查看跨栏和跨节的行号连续性，回复信用该版本的行号。图内用子图编号定位 |
 
 计算由布局脚本和 test_layout_calculator.py 核验。此案例验收覆盖规则选择、尺寸和缩放，实际稿件仍须查看导出的页面。
+
+## WPS 导出实测
+
+另有一份实际导出案例，使用单栏标题、双栏正文、通栏四联图和跨页连续行号。Windows WPS Office 12.1.0.26885 首次导出的右栏行号出现首位裁切。约 12 mm 栏间距与约 1.5 mm 的行号距离组合通过复验，两页顺序为 1–21 和 22–40，180 mm 宽的组图与题注同处第 1 页。
+
+[验收 DOCX](../../skills/academic-manuscript-layout/assets/wps-double-column-proof.docx) · [验收 PDF](../../skills/academic-manuscript-layout/assets/wps-double-column-proof.pdf) · [排查步骤](../../skills/academic-manuscript-layout/references/wps-line-number-clipping.md)

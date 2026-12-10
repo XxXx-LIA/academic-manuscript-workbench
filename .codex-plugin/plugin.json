@@ -1,6 +1,6 @@
 {
   "name": "academic-manuscript-workbench",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "中文论文写作、证据核查、匿名审稿、Word 交付与科研插图。",
   "skills": "./skills/",
   "interface": {
