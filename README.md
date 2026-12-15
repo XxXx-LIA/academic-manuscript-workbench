@@ -1,6 +1,6 @@
 # 学术论文工作台
 
-将六项学术技能安装到 Codex 或 Google Antigravity。工作台提供匿名审稿、Word 原生公式替换、三线表，以及工程类论文的投稿排版和科研插图检查。
+将七项学术技能安装到 Codex 或 Google Antigravity。工作台提供匿名审稿、科研导师式指导、Word 原生公式替换、三线表，以及工程类论文的投稿排版和科研插图检查。
 
 | 技能 | 功能 |
 |---|---|
@@ -10,6 +10,9 @@
 | academic-citation-management | 引文与参考文献、元数据和格式 |
 | academic-literature-search | 文献发现、筛选与来源评价 |
 | academic-manuscript-layout | 单栏审稿与双栏出版预览、连续行号、框图、曲线图、多子图与图源交付 |
+| supervisor-research-mentor | 基于 Supervisor-Skills 的选题评估、研究设计、写作和投稿前自查，按需调用 |
+
+导师技能收录的上游材料采用 CC BY-NC-SA 4.0 等许可，含非商业限制；来源、改动及独立许可详见[来源记录](skills/supervisor-research-mentor/SOURCE.md)。它与原有文献、写作、审稿功能部分重叠，以按需路由互补，不替换原有技能。
 
 ## 本地安装
 
@@ -45,6 +48,7 @@ Antigravity 使用 .antigravity-plugin/plugin.json，校验器会报告根 plugi
 - 「把 Word 稿式（3）的分母改为 2m₀，保留式号和交叉引用，另存修订稿。」
 - 「将表 1 按两行表头改为三线表，保留表题、列宽与数据。」
 - 「用 academic-manuscript-layout 检查单栏审稿稿和跨双栏 2 × 2 组图，给出插入宽度、小字号和行号的核对结果。」
+- 「用科研副导师评估这个想法，指出价值、风险与可行的下一步。」
 
 快审可用单代理。完整稿有独立审查方向时，Codex 调用当前客户端可用的原生子代理，Antigravity 可用包内的只读角色。主代理复核证据并合成审稿建议。匿名审稿只读原稿。授权后的文档编辑另存 DOCX。
 

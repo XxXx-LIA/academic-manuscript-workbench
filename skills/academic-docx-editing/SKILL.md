@@ -11,6 +11,8 @@ Use the host's Documents capability when available. Use [scripts/docx_workbench.
 
 ## Specialized modes
 
+- Journal cover or reviewer response letters: read [Letter design](references/letter-design.md); reuse the editable examples when their design is requested.
+
 - Numbered Office Math inspection or replacement, including one fraction's denominator or numerator: read [Word equations](references/word-equations.md).
 - Three-line table design in existing Word manuscripts: read [Three-line tables](references/three-line-tables.md). Follow the supplied journal template.
 

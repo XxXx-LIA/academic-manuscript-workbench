@@ -44,6 +44,10 @@ referee reports, apply [the workbench workflow](references/anonymous-review.md).
 It takes precedence over legacy ARS dispatch and reporting for that mode.
 Other ARS modes keep their existing routes.
 
+For original research or review-article peer review, also apply the relevant,
+conditional checklist in [structured review guidance](references/structured-review-guidance.md).
+It supplements the chosen workflow and does not override journal instructions.
+
 
 ## Local User Writing Framework
 

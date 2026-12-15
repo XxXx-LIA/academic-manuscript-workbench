@@ -28,6 +28,8 @@ Use the framework especially to enforce:
 
 ## Scholarly Style Rules
 
+For a journal cover letter or point-by-point response, read [Submission and response letters](references/submission-response-letters.md). The pictured design is optional and must yield to journal and anonymity requirements.
+
 - Use precise, economical prose. Prefer concrete verbs over nominalizations when possible.
 - Keep claims proportional to evidence. Use hedging only when uncertainty is real.
 - Avoid promotional phrasing such as "groundbreaking", "revolutionary", or "significant" unless the evidence justifies it.
