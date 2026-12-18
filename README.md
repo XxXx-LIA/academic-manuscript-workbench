@@ -1,9 +1,10 @@
 # 学术论文工作台
 
-将七项学术技能安装到 Codex 或 Google Antigravity。工作台提供匿名审稿、科研导师式指导、Word 原生公式替换、三线表，以及工程类论文的投稿排版和科研插图检查。
+将八项学术技能安装到 Codex 或 Google Antigravity。工作台提供匿名审稿、科研导师式指导、Word 原生公式替换、三线表，以及工程类论文的投稿排版和科研插图检查。
 
 | 技能 | 功能 |
 |---|---|
+| paper-draft-audit | 个人十五项写作自检、初稿审核与修改后复核，按图号联动学术绘图工作室 |
 | academic-research-suite | 匿名初审、复审、编辑建议及原有 ARS 流程 |
 | academic-docx-editing | 编辑副本、公式与引用检查、三线表、版式验收 |
 | academic-writing-standards | SCI/IMRaD 写作、学术表达、作者回复 |
@@ -13,6 +14,10 @@
 | supervisor-research-mentor | 基于 Supervisor-Skills 的选题评估、研究设计、写作和投稿前自查，按需调用 |
 
 导师技能收录的上游材料采用 CC BY-NC-SA 4.0 等许可，含非商业限制；来源、改动及独立许可详见[来源记录](skills/supervisor-research-mentor/SOURCE.md)。它与原有文献、写作、审稿功能部分重叠，以按需路由互补，不替换原有技能。
+
+## 个人初稿审核
+
+输入「用 $paper-draft-audit 按十五项标准审核初稿，先审不改」。查看[十五项标准](skills/paper-draft-audit/references/personal-standards.md)和[报告模板](skills/paper-draft-audit/assets/audit-report-template.md)。图件专项由另行安装的[学术绘图工作室](https://github.com/XxXx-LIA/academic-figure-studio)提供统一标准。未安装时仍可审核正文及可见图文关系。
 
 ## 本地安装
 

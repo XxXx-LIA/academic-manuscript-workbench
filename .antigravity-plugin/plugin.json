@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "academic-manuscript-workbench",
   "displayName": "学术论文工作台",
-  "version": "0.3.0",
-  "description": "匿名同行评审、文献核验、论文写作、Word 公式、三线表、投稿版式与科研插图。",
+  "version": "0.4.0",
+  "description": "个人十五项初稿审核、匿名同行评审、文献核验、论文写作、Word 公式、三线表、投稿版式与科研插图。",
   "author": "XxXx-LIA",
   "suggestedPrompts": [
     "对附件做匿名同行评审，按需并行检查方法、引文和图表。",
