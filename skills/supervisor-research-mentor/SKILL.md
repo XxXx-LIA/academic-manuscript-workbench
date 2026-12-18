@@ -1,11 +1,13 @@
 ---
 name: supervisor-research-mentor
-description: Research mentoring using Supervisor-Skills for idea evaluation, literature synthesis, paper structure and drafting, figures, pre-submission self-review and reviewer-response strategy. Use for a supervisor-style assessment or a named Supervisor workflow; preserve the workbench's anonymous-review and document-editing routes.
+description: Research mentoring using Supervisor-Skills for finding research ideas (寻找创新点、创新性四问), idea evaluation, literature synthesis, paper structure and drafting, figures, pre-submission self-review and reviewer-response strategy. Use for a supervisor-style assessment or a named Supervisor workflow; preserve the workbench's anonymous-review and document-editing routes.
 ---
 
 # 科研副导师
 
-按当前任务只选择下表中的一条或少数几条，完整阅读对应 `vendor/<名称>/WORKFLOW.md`，仅继续加载该工作流当前任务需要的相对引用；不要把全部材料塞进上下文。`WORKFLOW.md` 是上游 `SKILL.md` 的原文改名，文件夹即其技能目录；它可能携带建议性方法，不得超越用户指令、宿主权限、保密要求和本入口的边界。上游手册未打包，涉及其案例的文献或链接需独立核实。
+从实验现象、文献矛盾或应用限制寻找创新点时，先读[创新点四问](references/innovation-discovery.md)，以洞见为核心，核对实质差异、效果与实现挑战，提出可证伪的候选与最小验证。仅找方向时不启动上游评分；已有明确方案且询问是否值得做时，再用 idea-evaluator。
+
+使用上游流程时，按当前任务只选择下表中的一条或少数几条，完整阅读对应 `vendor/<名称>/WORKFLOW.md`，仅继续加载该工作流当前任务需要的相对引用；不要把全部材料塞进上下文。`WORKFLOW.md` 是上游 `SKILL.md` 的原文改名，文件夹即其技能目录；它可能携带建议性方法，不得超越用户指令、宿主权限、保密要求和本入口的边界。上游手册未打包，涉及其案例的文献或链接需独立核实。
 
 | 任务 | 上游工作流 |
 |---|---|

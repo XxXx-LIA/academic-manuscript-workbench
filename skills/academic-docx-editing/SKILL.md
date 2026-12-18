@@ -11,6 +11,8 @@ Use the host's Documents capability when available. Use [scripts/docx_workbench.
 
 ## Specialized modes
 
+- Manuscript typography, quick styles or exported PDF font substitutions: use [the workbench layout rules](../academic-manuscript-layout/references/manuscript-and-line-numbers.md). In new manuscripts without a supplied template, set Chinese body, caption and table text to 宋体 and Latin text and digits to Times New Roman. Use the layout guide for 10.5 pt body text, heading levels 1–3, centered figure paragraphs, and the distinct full-width vs. column equation tab stops. Keep heading fonts independently configurable. Do not restyle a manuscript during isolated formula or border edits.
+
 - Journal cover or reviewer response letters: read [Letter design](references/letter-design.md); reuse the editable examples when their design is requested.
 
 - Numbered Office Math inspection or replacement, including one fraction's denominator or numerator: read [Word equations](references/word-equations.md).

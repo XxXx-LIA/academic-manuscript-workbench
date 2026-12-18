@@ -1,11 +1,13 @@
 ---
 name: academic-manuscript-layout
-description: Plan or audit journal manuscript columns, continuous line numbering, and final-size research artwork. Use for 双栏排版, 单栏审稿稿, WPS 双栏行号裁切, 跨栏图片, 工程类论文框图, or multi-panel figure delivery.
+description: Plan or audit journal manuscript columns, continuous line numbering, and final-size research artwork. Use for 中英文混排、Word 快速样式、公式制表位、图表定位、PDF 字体替换、双栏排版, 单栏审稿稿, WPS 双栏行号裁切, 跨栏图片, 工程类论文框图, or multi-panel figure delivery.
 ---
 
 # 论文版式与科研插图
 
-图件联动：按宿主技能目录定位独立的 `academic-figure-studio`，读取其根 `SKILL.md` 和相对该根的 `references/figure-standards.md`。该文件统一维护个人图件标准。工作台核对图文含义、单位、符号、引用、题注和实际排版尺寸，绘图工作室检查图内样式、源文件与导出。将图号、最终尺寸、原图和适用的期刊要求传给它，按图号合并证据。同一任务只做一次专项检查。工作室不可用时继续检查可见内容，无法核实的个人图件规格标为材料不足。
+处理 Word 字体、快速样式或导出偏差时，先读[手稿版式与行号](references/manuscript-and-line-numbers.md)。无专用模板时，正文、题注和表内中文用宋体，英文与数字用 Times New Roman；标题字体可单独指定。A4 单双栏默认四边 12 mm、正文五号（10.5 pt），双栏参考 Elsevier 3p 栏距。快捷样式含三级标题、图表定位与两种公式定位，按所在节的实际宽度设置制表位，已有稿件按授权范围处理。
+
+有图件专项任务时联动：按宿主技能目录定位独立的 `academic-figure-studio`，读取其根 `SKILL.md` 和相对该根的 `references/figure-standards.md`。该文件统一维护个人图件标准。工作台核对图文含义、单位、符号、引用、题注和实际排版尺寸，绘图工作室检查图内样式、源文件与导出。将图号、最终尺寸、原图和适用的期刊要求传给它，按图号合并证据。同一任务只做一次专项检查。工作室不可用时继续检查可见内容，无法核实的个人图件规格标为材料不足。
 
 1. 先确定当前任务是初投、修回、出版预览还是正式图源交付，以及目标期刊、Word/LaTeX 和用户给定的模板。用户指定模板时保留其版式。若要判断现行合规性，核对目标期刊对该阶段和文件类型的现行指南，记录核对范围。只有通用或历史指南时，将期刊具体要求标为待确认。
 2. 分别给出手稿的正文可用宽度、图的最终出版宽度和图在手稿中的插入宽度。手稿单栏和正式图按双栏尺寸设计可以同时成立。不得用同一个宽度替代这三项。

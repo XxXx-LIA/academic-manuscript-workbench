@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "academic-manuscript-workbench",
-  "version": "0.4.0",
-  "description": "个人十五项初稿审核、中文论文写作、文献核验、匿名审稿、Word 公式、三线表、论文版式和科研插图。",
+  "version": "0.5.0",
+  "description": "创新点挖掘、个人十五项初稿审核、中文论文写作、文献核验、匿名审稿、Word 公式、三线表、论文版式和科研插图。",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "学术论文工作台",
-        "shortDescription": "十五项自查、匿名审稿、Word 公式、三线表与论文版式",
+        "shortDescription": "创新点挖掘、十五项自查、匿名审稿与 Word 图表公式排版",
         "developerName": "XxXx-LIA",
         "category": "Productivity",
         "defaultPrompt": [
