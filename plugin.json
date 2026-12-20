@@ -1,19 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "academic-manuscript-workbench",
-  "version": "0.5.0",
-  "description": "创新点挖掘、个人十五项初稿审核、中文论文写作、文献核验、匿名审稿、Word 公式、三线表、论文版式和科研插图。",
+  "version": "0.6.0",
+  "description": "创新点挖掘、个人十五项初稿审核、中文论文写作、文献核验、匿名审稿、Word 公式、三线表、论文版式和科研插图，支持学术答辩与会议 PPT 交互选版。",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "学术论文工作台",
-        "shortDescription": "创新点挖掘、十五项自查、匿名审稿与 Word 图表公式排版",
+        "shortDescription": "创新点挖掘、匿名审稿、Word 排版与答辩及会议 PPT 选版",
         "developerName": "XxXx-LIA",
         "category": "Productivity",
         "defaultPrompt": [
           "对附件做匿名同行评审，有独立检查项时请按需并行。",
           "只替换 Word 稿中的式（3），核对交叉引用并保存副本。",
-          "核对论文的连续行号、单栏审稿版式与跨双栏组合图。"
+          "把论文做成学术会议报告，交付交互选版页和带演讲备注的可编辑 PPTX。"
         ]
       }
     }

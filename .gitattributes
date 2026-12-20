@@ -2,3 +2,5 @@
 *.docx binary
 *.png binary
 *.pdf binary
+*.pptx binary
+examples/slides/*.html binary

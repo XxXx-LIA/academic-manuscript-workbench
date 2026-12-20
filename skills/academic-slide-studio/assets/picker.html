@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>学术论文工作台 · 交互选版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#183659;font:14px/1.5 "Microsoft YaHei",sans-serif}header,.tools,.title,.actions{display:flex;align-items:center;gap:12px}header{background:#142e50;color:white;min-height:68px;padding:12px 2%;flex-wrap:wrap}header b{font-size:18px}header small{color:#c1d3ee}button,select{font:inherit;color:inherit;border:1px solid #d8e0ec;border-radius:6px;background:white;cursor:pointer;padding:8px 13px}button:hover,select:hover{border-color:#5480b9;background:#edf5ff}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #e69f22}header button,select{color:#163863}#download{background:#2463c8;border:1px solid #7299d7;color:white;font-weight:bold;padding:9px 18px}#download:hover{background:#1c55ad}.actions{margin-left:auto}.grid{display:grid;grid-template-columns:215px minmax(0,1fr) clamp(222px,18vw,310px);min-height:calc(100vh - 68px)}nav,aside{background:white;padding:18px 14px}nav{border-right:1px solid #dde5ef}aside{border-left:1px solid #dde5ef}h2{font-size:16px;margin:0 0 15px}nav button{display:flex;align-items:center;gap:10px;border-color:transparent;width:100%;padding:11px 7px;text-align:left;margin-bottom:3px}nav button span{font:600 13px Consolas;color:#5b7595}nav button small{display:block;font-weight:400;margin-top:4px}small,.muted{font-size:12px;color:#586d89}button[aria-pressed=true]{background:#eaf2ff;border-color:#9cb7e3;color:#184f9f;font-weight:bold}main{padding:19px 2.6%;min-width:0}.title{font-size:17px;font-weight:bold;margin-bottom:15px}.title small{margin-left:auto;font-weight:400}#big{width:100%;display:block;aspect-ratio:16/9;cursor:zoom-in;box-shadow:0 3px 14px #2639511c}#choices button{width:100%;margin-bottom:11px;text-align:left;padding:8px;display:block}#choices img{display:block;width:100%;max-height:18vh;object-fit:contain;background:white;margin-bottom:6px}#choices button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #2459aa;border-color:#2459aa}#choices b{float:right;font-size:12px}.tools{justify-content:space-between;margin:13px 0}.tools button{padding:6px 11px}details{background:white;padding:12px 18px;border:1px solid #dee5ed;border-radius:6px}summary{font-weight:bold;cursor:pointer}ol{margin:9px 0;padding-left:21px}li{margin-bottom:6px;line-height:1.7}#status{color:#d4ecff;font-size:12px}hr{border:none;border-top:1px solid #dee6f1;margin:18px 0}dialog{padding:0;max-width:98vw;border:none;background:transparent}dialog::backdrop{background:#091525eb}dialog img{width:min(96vw,160vh);display:block;cursor:zoom-out}#foot{display:block;color:#e2efff;text-align:center;padding:10px}#token{font-family:Consolas,monospace;font-size:16px;letter-spacing:2px;overflow-wrap:anywhere}
+@media(max-width:1050px){.grid{grid-template-columns:160px 1fr 190px}nav,aside{padding:14px 8px}.title{font-size:14px}nav button{font-size:12px;gap:5px}header small,#status{display:none}}
+@media(max-width:790px){.grid{display:flex;flex-direction:column}nav{display:flex;overflow:auto;padding:5px}nav button{min-width:125px}nav h2,nav hr,nav .muted,.title small{display:none}#choices{display:flex;gap:5px}#choices button{font-size:12px}header b{font-size:15px}main{padding:10px}.actions{margin:0;gap:5px;flex-wrap:wrap}aside{padding:10px}.tools{font-size:12px}}
+</style></head>
+<body><header><b id="deck"></b><small>学术论文工作台 · 交互选版</small><div class="actions"><span id="status" role="status"></span><button id="undo">撤销</button><select id="preset" aria-label="全稿预设"><option value="custom" disabled>逐页混选</option></select><button id="download">导出 PPTX</button></div></header>
+<div class="grid"><nav aria-label="选择页面"><h2>全部页面</h2><div id="pages" style="display:contents"></div><hr><div class="muted">选版编号<br><strong id="token"></strong><p><button id="restore">输入选版编号</button></p><p>选择会保存在当前浏览器。可把编号发给制作者，复现你的组合。</p></div></nav>
+<main><div class="title"><span id="where"></span><small>版式预览，点击放大</small></div>
+<img id="big" alt="当前版式预览" tabindex="0" role="button">
+<div class="tools"><button id="prev">← 上一页</button><span id="current"></span><button id="next">下一页 →</button></div>
+<details open><summary>演讲备注</summary><ol id="notes"></ol></details></main>
+<aside><h2>本页版式</h2><div id="choices"></div><hr><div class="muted">场景预设仅调整布局，不改写内容。点击缩略图即选用，其他页不变。按 1 / 2 / 3 切换版式，左右键翻页。<p>导出后在 PowerPoint 中修改形状内文字、表格和备注。修改不会回传到选版页。</p></div></aside></div>
+<dialog id="pop"><img id="zoom" alt="大图预览"><span id="foot">左右键翻页，数字键切换版式。点击大图或按 Esc 返回。</span></dialog>
+<script>
+'use strict';
+const [data,parts,meta,key]=__PAYLOAD__;
+const $=id=>document.getElementById(id), titles=meta.titles, count=titles.length;
+const presets=Object.values(meta.presets), labels={proposal:"开题",midterm:"中期",final:"结题答辩",conference:"学术会议"};
+Object.keys(meta.presets).forEach((k,i)=>$('preset').add(new Option(labels[k]+'版式',i)));
+$('deck').textContent=meta.title;
+$('download').textContent='导出 '+count+' 页 PPTX';
+function esc(t){const el=document.createElement('div');el.textContent=t;return el.innerHTML}
+let curr=0,choose=meta.presets[meta.scene].slice(),stack=[];
+try{const v=JSON.parse(localStorage.getItem(key));if(v&&Array.isArray(v.c)&&v.c.length===count&&v.c.every(x=>[0,1,2].includes(x))&&Number.isInteger(v.i)&&v.i>=0&&v.i<count){curr=v.i;choose=v.c}}catch{}
+function btn(parent,txt,active,fn){let el=document.createElement('button');el.innerHTML=txt;el.setAttribute('aria-pressed',active);el.onclick=fn;$(parent).append(el);return el}
+function render(){
+ const n=choose[curr],a=data[curr][n];
+ $('where').textContent=(curr+1)+' / '+count+'　'+titles[curr];$('big').src=$('zoom').src='data:image/png;base64,'+a.image;
+ $('pages').replaceChildren();$('choices').replaceChildren();
+ titles.forEach((t,i)=>btn('pages','<span>'+String(i+1).padStart(2,'0')+'</span><div>'+esc(t)+'<small>'+'ABC'[choose[i]]+'　'+esc(data[i][choose[i]].title)+'</small></div>',curr===i,()=>go(i)));
+ data[curr].forEach((e,j)=>{let el=btn('choices',(j===n?'<b>已选</b>':'')+'ABC'[j]+'　'+esc(e.title),j===n,()=>select(j));let im=new Image();im.src='data:image/png;base64,'+e.image;im.alt='';el.prepend(im);el.title='参考版式：'+e.title});
+ $('notes').replaceChildren(...a.notes.map(t=>{let l=document.createElement('li');l.textContent=t;return l}));
+ $('prev').disabled=curr===0;$('next').disabled=curr===count-1;$('undo').disabled=!stack.length;
+ $('token').textContent=choose.map(j=>'ABC'[j]).join('');
+ $('current').textContent='版式 '+'ABC'[n]+'　'+a.title;
+ let idx=presets.findIndex(p=>p.join()===choose.join());$('preset').value=idx<0?'custom':String(idx);
+ try{localStorage.setItem(key,JSON.stringify({i:curr,c:choose}));$('status').textContent='已保存在本机'}catch{$('status').textContent='仅本次有效，请及时导出'}
+}
+function go(i){curr=Math.max(0,Math.min(count-1,i));render()}
+function change(c){if(c.join()!==choose.join()){stack.push([curr,choose]);choose=c}render()}
+function select(j){const c=choose.slice();c[curr]=j;change(c)}
+$('preset').onchange=e=>change(presets[+e.target.value].slice());
+$('undo').onclick=()=>{if(stack.length){[curr,choose]=stack.pop();render()}};
+$('prev').onclick=()=>go(curr-1);$('next').onclick=()=>go(curr+1);
+$('big').onclick=()=>$('pop').showModal();$('pop').onclick=()=>$('pop').close();
+document.onkeydown=e=>{if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowLeft')go(curr-1);if(e.key==='ArrowRight')go(curr+1);if(/^[123]$/.test(e.key))select(+e.key-1);if(e.key==='Enter'&&e.target===$('big'))$('big').click()};
+$('restore').onclick=()=>{
+ const code=prompt("每页一位，按页序输入 A、B 或 C",$('token').textContent);
+ if(code===null)return;
+ const v=Array.from(code.trim().toUpperCase(),x=>'ABC'.indexOf(x));
+ if(v.length!==count||v.includes(-1))return alert("请输入 "+count+" 位 A/B/C 编号");
+ change(v);
+};
+function bundle(){
+ const files=[],dir=[],enc=new TextEncoder();let offset=0;
+ function pack(...pairs){const a=new Uint8Array(pairs.reduce((n,[l])=>n+l,0)),view=new DataView(a.buffer);let j=0;for(let [l,v] of pairs){if(l===4)view.setUint32(j,v,true);else view.setUint16(j,v,true);j+=l}return a}
+ for(let [name,[i,rows]] of Object.entries(parts)){
+  const [raw,len,crc]=rows[i<0?0:choose[i]],bytes=Uint8Array.from(atob(raw),x=>x.charCodeAt(0)),path=enc.encode(name);
+  const common=pack([2,20],[2,2048],[2,8],[2,0],[2,33],[4,crc],[4,bytes.length],[4,len],[2,path.length],[2,0]);
+  files.push(pack([4,0x04034b50]),common,path,bytes);
+  dir.push(pack([4,0x02014b50],[2,20]),common,pack([2,0],[2,0],[2,0],[4,0],[4,offset]),path);
+  offset+=30+path.length+bytes.length;
+ }
+ const count=Object.keys(parts).length;
+ const end=pack([4,0x06054b50],[2,0],[2,0],[2,count],[2,count],[4,dir.reduce((s,v)=>s+v.length,0)],[4,offset],[2,0]);
+ return new Blob([...files,...dir,end],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})
+}
+$('download').onclick=()=>{
+ try{const url=URL.createObjectURL(bundle()),a=document.createElement('a');a.href=url;a.download=meta.title.slice(0,60)+'-'+$('token').textContent+'.pptx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);$('status').textContent='已请求下载，请查看下载列表'}
+ catch(e){$('status').textContent='请用 Edge 或 Chrome 打开后导出';console.error(e)}
+};
+render();
+</script></body></html>

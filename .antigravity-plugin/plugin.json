@@ -2,12 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "academic-manuscript-workbench",
   "displayName": "学术论文工作台",
-  "version": "0.5.0",
-  "description": "创新点挖掘、个人十五项初稿审核、匿名同行评审、文献核验、论文写作、Word 公式、三线表、投稿版式与科研插图。",
+  "version": "0.6.0",
+  "description": "创新点挖掘、个人十五项初稿审核、匿名同行评审、文献核验、论文写作、Word 公式、三线表、投稿版式与科研插图，支持学术答辩与会议 PPT 交互选版。",
   "author": "XxXx-LIA",
   "suggestedPrompts": [
     "对附件做匿名同行评审，按需并行检查方法、引文和图表。",
     "只替换 Word 稿中的式（3），核对交叉引用并保存副本。",
-    "核对论文的连续行号、单栏审稿版式与跨双栏组合图。"
+    "把论文做成学术会议报告，交付交互选版页和带演讲备注的可编辑 PPTX。"
   ]
 }

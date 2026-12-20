@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术答辩与会议汇报"
+  short_description: "将论文和课题材料转为可逐页选版、含演讲备注的可编辑答辩与会议幻灯片"
+  default_prompt: "使用 $academic-slide-studio 制作可选版的学术汇报和可编辑 PPTX。"
